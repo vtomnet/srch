@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .outline { fill: none; stroke: #0077aa; stroke-width: 3; }
+    </style>
+  </defs>
+  <!-- Outer circle -->
+  <circle class="outline" cx="32" cy="32" r="22" />
+  <!-- Meridians -->
+  <ellipse class="outline" cx="32" cy="32" rx="8" ry="22" />
+  <ellipse class="outline" cx="32" cy="32" rx="16" ry="22" />
+  <!-- Parallels -->
+  <ellipse class="outline" cx="32" cy="24" rx="18" ry="6" />
+  <ellipse class="outline" cx="32" cy="40" rx="18" ry="6" />
+</svg>

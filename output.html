@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>{{ title }}</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding-bottom: 60px;
+    }
+
+    .content-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .search-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px;
+    }
+
+    .search-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 0;
+      font-size: 16px;
+      outline: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #1f1f1f;
+        color: white;
+      }
+
+      .search-input {
+        background: #2d2d2d;
+        color: white;
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="content-container">
+    {{{ body }}}
+  </div>
+
+  <div class="search-container">
+    <form class="search-form" id="searchForm" method="POST" action="/search">
+      <input type="text" class="search-input" placeholder="…" name="q" id="searchInput" autocomplete="off">
+      <input type="hidden" name="oldInput" id="oldInput">
+      <input type="hidden" name="oldOutput" id="oldOutput">
+    </form>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+
+  <script id="raw-input" type="application/json">
+    {{{ query }}}
+  </script>
+  <script id="raw-output" type="application/json">
+    {{{ rawOutput }}}
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const searchInput = document.getElementById('searchInput');
+
+      const oldInput = document.getElementById('raw-input').textContent.trim();
+      const oldOutput = document.getElementById('raw-output').textContent.trim();
+      if (oldInput) document.getElementById('oldInput').value = JSON.parse(oldInput);
+      if (oldOutput) document.getElementById('oldOutput').value = JSON.parse(oldOutput);
+
+      // send stray keypresses to the input field
+      document.addEventListener('keydown', function (e) {
+        if (document.activeElement === searchInput) {
+          return;
+        }
+
+        const active = document.activeElement;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable) {
+          return;
+        }
+
+        const MODIFIER_KEYS = new Set(['Tab', 'Shift', 'Control', 'Meta', 'Alt', 'CapsLock']);
+        const FUNCTION_KEYS = new Set(['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12']);
+        const NAVIGATION_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End']);
+
+        if (e.ctrlKey || e.metaKey || e.altKey ||
+          MODIFIER_KEYS.has(e.key) ||
+          FUNCTION_KEYS.has(e.key) ||
+          NAVIGATION_KEYS.has(e.key)) {
+          return;
+        }
+
+        searchInput.focus();
+      });
+    });
+  </script>
+
+</html>

@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "marked": "^17.0.0",
+    "marked-katex-extension": "^5.1.6",
+    "mustache": "^4.2.0"
+  },
+  "scripts": {
+    "dev": "bun --hot main.js"
+  }
+}

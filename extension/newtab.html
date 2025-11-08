@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>srch home</title>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    body {
+      font-family: monospace;
+      padding: 0;
+      background-color: #1f1f1f;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    textarea {
+      width: 80%;
+      max-width: 800px;
+      height: 400px;
+      font-family: monospace;
+      background-color: #1f1f1f;
+      border: 1px solid #444;
+      color: #666;
+      padding: 15px;
+      font-size: 14px;
+      resize: none;
+    }
+
+    textarea:focus {
+      color: white;
+      outline: none;
+      border-color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <textarea id="promptTextarea" spellcheck="false"></textarea>
+  <script src="script.js"></script>
+</body>
+
+</html>
